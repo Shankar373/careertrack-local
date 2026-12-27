@@ -3,11 +3,8 @@ import hashlib
 import os
 import secrets
 from contextlib import contextmanager
-from pathlib import Path
 from threading import Lock
 from fastapi import FastAPI, HTTPException, Query, Request, Response
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
 import psycopg
 from psycopg.rows import dict_row
 from psycopg.errors import UniqueViolation
@@ -154,6 +151,6 @@ def delete(request:Request,entry_id:int):
         key=session(db,request);get(db,key,entry_id)
         db.execute("DELETE FROM demo_entries WHERE token_hash=%s AND id=%s",(key,entry_id))
 
-dist=Path(__file__).parent/"public"
-if dist.is_dir():
-    app.mount("/",StaticFiles(directory=dist,html=True),name="frontend")
+# Declare the frontend through FastAPI's Vercel-supported build asset collector.
+# These static files contain only public HTML/CSS/JS; all API routes retain session guards.
+app.frontend("/", directory="frontend/dist", fallback="index.html", check_dir=False)

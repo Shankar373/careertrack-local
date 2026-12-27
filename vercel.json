@@ -1,1 +1,28 @@
-{"framework":"fastapi","buildCommand":"python build_demo.py","headers":[{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"no-referrer"},{"key":"X-Frame-Options","value":"DENY"}]}]}
+{
+  "framework": "fastapi",
+  "buildCommand": "python build_demo.py",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "main.py": {
+      "includeFiles": "frontend/dist/**"
+    }
+  }
+}
