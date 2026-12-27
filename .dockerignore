@@ -1,0 +1,12 @@
+.git
+.venv
+__pycache__
+**/__pycache__
+**/*.db
+**/*.sqlite
+.env
+frontend/node_modules
+frontend/dist
+frontend/.npm-cache
+
+.browser-tools

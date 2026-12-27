@@ -1,0 +1,1 @@
+{"name":"careertrack-local","private":true,"version":"1.0.0","type":"module","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"react":"19.1.1","react-dom":"19.1.1"},"devDependencies":{"vite":"6.3.6","@vitejs/plugin-react":"4.7.0"}}
