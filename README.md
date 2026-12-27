@@ -42,3 +42,9 @@ Docker configuration is included: `docker build -t careertrack-local .`; `docker
 Practice these steps personally and explain what you actually did/tested, rather than claiming every line was independently authored.
 
 Optional local browser smoke test, with Python Playwright and installed Chromium: `python tests/browser_smoke.py` (build the UI first; set `CHROMIUM_PATH` to the local browser executable if needed). This test launches a temporary database, performs CRUD through the UI, checks filtering/persistence and duplicate feedback, then cleans up.
+
+## Hosted synthetic portfolio demo (separate branch)
+
+The hosted version retains the original local SQLite application in `app.py` and uses a separate PostgreSQL implementation in `main.py`. The demo starts an anonymous browser session, uses an opaque hashed server-side session token with an HttpOnly SameSite cookie, and limits records to predefined fictional company/role/notes choices. Real applicant details and personal data are not required or accepted. Sessions last up to 24 hours and ending a session removes its records; a free-tier cap limits concurrent active sessions. The hosted deployment is a learning demo, not a real job-application service.
+
+Use a dedicated PostgreSQL database, never shared with another project. `DEMO_MODE=true` and `DATABASE_URL` are required. Run `python build_demo.py`, then `uvicorn main:app`. For temporary loopback-only tests, set `DEMO_LOCAL_TEST=true` (never use it in a hosted environment). Test the hosted API with `python tests/check_hosted_demo.py` against a fresh isolated PostgreSQL database. The original local command and tests remain supported.

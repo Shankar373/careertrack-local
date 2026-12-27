@@ -9,3 +9,5 @@ frontend/dist/
 frontend/.npm-cache/
 
 .browser-tools/
+
+/public/
